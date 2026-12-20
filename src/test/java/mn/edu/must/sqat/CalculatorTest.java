@@ -112,4 +112,26 @@ class CalculatorTest {
                 () -> assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1)),
                 () -> assertEquals(1, calc.divide(Integer.MIN_VALUE, Integer.MIN_VALUE)));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн хувь")
+    void percentOfBasic() {
+        assertAll(
+                () -> assertEquals(25.0, calc.percentOf(1, 4), 1e-9),
+                () -> assertEquals(150.0, calc.percentOf(3, 2), 1e-9));
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай болон сөрөг үр дүн")
+    void percentOfFractionAndNegative() {
+        assertAll(
+                () -> assertEquals(100.0 / 3, calc.percentOf(1, 3), 1e-9),
+                () -> assertEquals(-50.0, calc.percentOf(-1, 2), 1e-9));
+    }
+
+    @Test
+    @DisplayName("percentOf: b == 0 үед 0 буцаана")
+    void percentOfZeroDenominatorReturnsZero() {
+        assertEquals(0.0, calc.percentOf(5, 0), 1e-9);
+    }
 }
